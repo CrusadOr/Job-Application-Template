@@ -10,7 +10,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \NeedsTeXFormat{LaTeX2e}[2022-06-01]
-\ProvidesClass{CV}[2026/09/01 v3.0 Data-driven CV class]
+\ProvidesClass{MyCVs/CVApplication}[2026/10/08 v3.1 CV with application details]
 
 \LoadClass[11pt,a4paper]{article}
 
@@ -65,6 +65,8 @@
 \tl_new:N \g_cv_photo_tl
 \tl_new:N \g_cv_photo_width_tl
 \tl_new:N \g_cv_career_interest_tl
+\tl_new:N \g_cv_start_date_tl
+\tl_new:N \g_cv_salary_expectation_tl
 
 \seq_new:N \g_cv_contact_seq
 \seq_new:N \g_cv_education_seq
@@ -100,6 +102,11 @@
   }
 \NewDocumentCommand{\careerinterest}{m}
   { \tl_gset:Nn \g_cv_career_interest_tl {#1} }
+% Optional free-text application details, rendered under Additional Information.
+\NewDocumentCommand{\startdate}{m}
+  { \tl_gset:Nn \g_cv_start_date_tl {#1} }
+\NewDocumentCommand{\salaryexpectation}{m}
+  { \tl_gset:Nn \g_cv_salary_expectation_tl {#1} }
 
 % Entry declarations. Key lists are stored verbatim and parsed only when the
 % document is rendered, so nested semantic list commands remain unexpanded.
@@ -895,6 +902,10 @@
       {\bool_set_true:N \l_tmpa_bool}
     \seq_if_empty:NF \g_cv_interest_seq
       {\bool_set_true:N \l_tmpa_bool}
+    \tl_if_blank:VF \g_cv_start_date_tl
+      {\bool_set_true:N \l_tmpa_bool}
+    \tl_if_blank:VF \g_cv_salary_expectation_tl
+      {\bool_set_true:N \l_tmpa_bool}
     \bool_if:NT \l_tmpa_bool
       {
         \cv_section:n {Additional~Information}
@@ -907,6 +918,16 @@
                 \cv_render_language:n {##2}
               }
             \par
+          }
+        \tl_if_blank:VF \g_cv_start_date_tl
+          {
+            \noindent\textbf{Start~date}:~
+              \tl_use:N \g_cv_start_date_tl\par
+          }
+        \tl_if_blank:VF \g_cv_salary_expectation_tl
+          {
+            \noindent\textbf{Salary~expectation}:~
+              \tl_use:N \g_cv_salary_expectation_tl\par
           }
         \tl_if_blank:VTF \g_cv_career_interest_tl
           { }

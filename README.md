@@ -464,6 +464,28 @@ The command is repeatable. The other Additional Information values are also
 rendered as plain labeled lines without bullets. If no additional-information
 commands are used, the entire section is omitted.
 
+### `\startdate{text}`
+
+Sets the **Start date** item in the Additional Information section.
+
+| Argument | Required | Description |
+| --- | --- | --- |
+| `text` | Yes | Free-text availability, for example `Immediately` or `After one month's notice`. |
+
+The command is optional. Blank values are omitted; calling it again replaces
+the previous value.
+
+### `\salaryexpectation{text}`
+
+Sets the **Salary expectation** item in the Additional Information section.
+
+| Argument | Required | Description |
+| --- | --- | --- |
+| `text` | Yes | Free-text salary expectation, for example `On the basis of the collective agreement`. |
+
+The command is optional. Blank values are omitted; calling it again replaces
+the previous value.
+
 ### `\careerinterest{text}`
 
 Sets the **Career interests** item in the Additional Information section.
@@ -558,6 +580,8 @@ The command is repeatable. Do not use it at the top level.
 | `\projectmetric{...}{...}{...}` | Project metric | Yes, inside `items` |
 | `\skill{...}` | Rounded skill-name box beside Profile | Yes |
 | `\spokenlanguage{...}` | Spoken language and proficiency | Yes |
+| `\startdate{...}` | Possible start date | No; a later call replaces the value |
+| `\salaryexpectation{...}` | Salary expectation | No; a later call replaces the value |
 | `\careerinterest{...}` | Career interests | No; a later call replaces the value |
 | `\personalquality{...}` | Personal quality | Yes |
 | `\interest{...}` | Personal interest | Yes |
