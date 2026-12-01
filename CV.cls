@@ -550,8 +550,16 @@
     \exp_args:NV \file_if_exist:nTF \g_cv_photo_tl
       {
         \centering
-        \includegraphics[width=\linewidth]
-          {\tl_use:N \g_cv_photo_tl}
+        \group_begin:
+          \color{black}
+          \setlength{\fboxsep}{0pt}
+          \setlength{\fboxrule}{\dim_min:nn {0.75pt} {0.05\linewidth}}
+          \fbox
+            {
+              \includegraphics[width=\dim_eval:n {\linewidth - 2\fboxrule}]
+                {\tl_use:N \g_cv_photo_tl}
+            }
+        \group_end:
         \par
       }
       {
