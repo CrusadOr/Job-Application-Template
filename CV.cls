@@ -716,7 +716,6 @@
             {\cv_require_field:Nn \l_cv_experience_end_tl {end}}
         }
       \cv_require_field:Nn \l_cv_experience_description_tl {description}
-      \cv_require_field:Nn \l_cv_experience_skills_tl {skills}
       \Needspace{6\baselineskip}
       \tl_if_blank:VTF \l_cv_experience_company_tl
         {
@@ -744,8 +743,8 @@
         }
       \cv_entry_description:n
         {\tl_use:N \l_cv_experience_description_tl}
-      \cv_entry_items:n
-        {\tl_use:N \l_cv_experience_skills_tl}
+      \tl_if_blank:VF \l_cv_experience_skills_tl
+        { \cv_entry_items:n {\tl_use:N \l_cv_experience_skills_tl} }
       \cv_entry_end:
     \group_end:
   }

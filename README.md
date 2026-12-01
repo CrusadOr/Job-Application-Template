@@ -330,7 +330,7 @@ Adds one entry to the **Work Experience** section.
 | `end` | Conditionally | Free-test end date. Required for `completed` and `expected`; unnecessary for `ongoing` and `absent`. |
 | `end-status` | No | `completed` (default) prints `end`; `expected` prints `end (expected)`; `ongoing` prints `Present`; `absent` prints only the start date. No other values are accepted. |
 | `description` | Yes | Brief description of the role and its scope. |
-| `skills` | Yes | One or more `\experienceskill{name}{description}` declarations. |
+| `skills` | No | One or more `\experienceskill{name}{description}` declarations. |
 
 ```latex
 \experience{
@@ -587,3 +587,8 @@ The command is repeatable. Do not use it at the top level.
 | `\interest{...}` | Personal interest | Yes |
 | `\achievement{...}` | Achievement entry | Yes |
 | `\achievementdetail{...}[...]` | Supporting achievement detail with an optional date | Yes, inside `details` |
+
+## License
+
+This project's original contributions are available under the [MIT License](LICENSE).
+`CV.cls` retains Trey Hunner's original copyright and permission notice.
