@@ -259,7 +259,7 @@ Adds one entry to the **Education** section.
 | `end` | Conditionally | Free-text graduation date, such as `2026` or `June 2028`. Required for `completed` and `expected`; unnecessary for `absent`. |
 | `end-status` | No | `completed` (default) prints `end` unchanged; `expected` appends `(expected)`; `absent` prints only the start date. No other values are accepted. |
 | `grade` | No | Average grade or another concise result. It is displayed as `Grade: ...` beneath the date on the right. |
-| `description` | Yes | Brief description of the programme. |
+| `description` | No | Brief description of the programme. |
 | `skills` | No | Zero or more `\educationskill{name}{description}` declarations, rendered with dash markers after the courses. |
 | `courses` | No | Zero or more `\course{name}{description}` declarations, rendered with bullet markers before the education skills. No heading is added above the list. |
 

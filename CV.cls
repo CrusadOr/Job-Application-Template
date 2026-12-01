@@ -10,7 +10,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \NeedsTeXFormat{LaTeX2e}[2022-06-01]
-\ProvidesClass{MyCVs/CVApplication}[2026/10/08 v3.1 CV with application details]
+\ProvidesClass{CV}[2026/10/08 v3.1 CV with application details]
 
 \LoadClass[11pt,a4paper]{article}
 
@@ -316,6 +316,10 @@
       { \href{\tl_use:N #2}{\textcolor{cyan}{\textup{\tl_use:N #1}}} }
   }
 
+% Follow the document's selected Babel language for fixed renderer text.
+\cs_new:Npn \cv_text:nn #1#2
+  { \str_if_eq:eeTF {\languagename} {ngerman} {#2} {#1} }
+
 \cs_new:Npn \cv_date_range:NNN #1#2#3
   {
     \tl_use:N #1
@@ -324,11 +328,11 @@
       {
         \space--\space
         \tl_if_eq:VnTF #3 {ongoing}
-          {Present}
+          {\cv_text:nn {Present} {heute}}
           {
             \tl_use:N #2
             \tl_if_eq:VnTF #3 {expected}
-              {\space(expected)}
+              {\space(\cv_text:nn {expected} {voraussichtlich})}
               { }
           }
       }
@@ -422,7 +426,7 @@
 \cs_new_protected:Npn \cv_profile_block:
   {
     \vspace{0pt}
-    \cv_section_heading:n {Profile}
+    \cv_section_heading:n {\cv_text:nn {Profile} {Profil}}
     \raggedright
     \tl_use:N \g_cv_profile_tl\par
   }
@@ -430,7 +434,8 @@
 \cs_new_protected:Npn \cv_skills_block:
   {
     \vspace{0pt}
-    \cv_section_heading:n {Hard~Skills~\&~Tools}
+    \cv_section_heading:n
+      {\cv_text:nn {Hard~Skills~\&~Tools} {Kenntnisse~\&~Tools}}
     \cv_render_skill_boxes:
   }
 
@@ -624,7 +629,7 @@
 \cs_new_protected:Npn \cv_render_header:
   {
     \hypersetup{
-      pdftitle={Curriculum~Vitae~--~\tl_use:N \g_cv_name_tl},
+      pdftitle={\cv_text:nn {Curriculum~Vitae} {Lebenslauf}~--~\tl_use:N \g_cv_name_tl},
       pdfauthor={\tl_use:N \g_cv_name_tl}
     }
     \par
@@ -660,7 +665,6 @@
       \tl_if_eq:VnTF \l_cv_education_end_status_tl {absent}
         { }
         {\cv_require_field:Nn \l_cv_education_end_tl {end}}
-      \cv_require_field:Nn \l_cv_education_description_tl {description}
       \Needspace{5\baselineskip}
       \cv_entry_header:nnnn
         {\tl_use:N \l_cv_education_program_tl}
@@ -673,10 +677,10 @@
         {
           \tl_if_blank:VTF \l_cv_education_grade_tl
             { }
-            {Grade:~\tl_use:N \l_cv_education_grade_tl}
+            {\cv_text:nn {Grade} {Note}:~\tl_use:N \l_cv_education_grade_tl}
         }
-      \cv_entry_description:n
-        {\tl_use:N \l_cv_education_description_tl}
+      \tl_if_blank:VF \l_cv_education_description_tl
+        { \cv_entry_description:n {\tl_use:N \l_cv_education_description_tl} }
       \tl_if_blank:VTF \l_cv_education_courses_tl
         { }
         {
@@ -857,14 +861,15 @@
       {
         \seq_if_empty:NF \g_cv_skill_seq
           {
-            \cv_section:n {Hard~Skills~\&~Tools}
+            \cv_section:n
+              {\cv_text:nn {Hard~Skills~\&~Tools} {Kenntnisse~\&~Tools}}
             \cv_render_skill_boxes:
           }
       }
       {
         \seq_if_empty:NTF \g_cv_skill_seq
           {
-            \cv_section:n {Profile}
+            \cv_section:n {\cv_text:nn {Profile} {Profil}}
             \tl_use:N \g_cv_profile_tl\par
           }
           {\cv_render_profile_and_skills:}
@@ -872,14 +877,14 @@
 
     \seq_if_empty:NF \g_cv_education_seq
       {
-        \cv_section:n {Education}
+        \cv_section:n {\cv_text:nn {Education} {Ausbildung}}
         \seq_map_inline:Nn \g_cv_education_seq
           {\cv_render_education:n {##1}}
       }
 
     \seq_if_empty:NF \g_cv_experience_seq
       {
-        \cv_section:n {Work~Experience}
+        \cv_section:n {\cv_text:nn {Work~Experience} {Berufserfahrung}}
         \seq_map_inline:Nn \g_cv_experience_seq
           {\cv_render_experience:n {##1}}
       }
@@ -887,7 +892,7 @@
     \seq_if_empty:NF \g_cv_project_seq
       {
         \Needspace{18\baselineskip}
-        \cv_section:n {Projects}
+        \cv_section:n {\cv_text:nn {Projects} {Projekte}}
         \seq_map_inline:Nn \g_cv_project_seq
           {\cv_render_project:n {##1}}
       }
@@ -908,10 +913,10 @@
       {\bool_set_true:N \l_tmpa_bool}
     \bool_if:NT \l_tmpa_bool
       {
-        \cv_section:n {Additional~Information}
+        \cv_section:n {\cv_text:nn {Additional~Information} {Weitere~Angaben}}
         \seq_if_empty:NF \g_cv_language_seq
           {
-            \noindent\textbf{Languages}:~
+            \noindent\textbf{\cv_text:nn {Languages} {Sprachen}}:~
             \seq_map_indexed_inline:Nn \g_cv_language_seq
               {
                 \int_compare:nNnT {##1} > {1} {;~}
@@ -921,35 +926,35 @@
           }
         \tl_if_blank:VF \g_cv_start_date_tl
           {
-            \noindent\textbf{Start~date}:~
+            \noindent\textbf{\cv_text:nn {Start~date} {Eintritt}}:~
               \tl_use:N \g_cv_start_date_tl\par
           }
         \tl_if_blank:VF \g_cv_salary_expectation_tl
           {
-            \noindent\textbf{Salary~expectation}:~
+            \noindent\textbf{\cv_text:nn {Salary~expectation} {Gehaltsvorstellung}}:~
               \tl_use:N \g_cv_salary_expectation_tl\par
           }
         \tl_if_blank:VTF \g_cv_career_interest_tl
           { }
           {
-            \noindent\textbf{Career~interests}:~
+            \noindent\textbf{\cv_text:nn {Career~interests} {Berufliche~Interessen}}:~
               \tl_use:N \g_cv_career_interest_tl\par
           }
         \seq_if_empty:NF \g_cv_quality_seq
           {
-            \noindent\textbf{Personal~qualities}:~
+            \noindent\textbf{\cv_text:nn {Personal~qualities} {Persönliche~Stärken}}:~
               \seq_use:Nn \g_cv_quality_seq {;~}\par
           }
         \seq_if_empty:NF \g_cv_interest_seq
           {
-            \noindent\textbf{Interests}:~
+            \noindent\textbf{\cv_text:nn {Interests} {Interessen}}:~
               \seq_use:Nn \g_cv_interest_seq {,~}\par
           }
       }
 
     \seq_if_empty:NF \g_cv_achievement_seq
       {
-        \cv_section:n {Other~Achievements}
+        \cv_section:n {\cv_text:nn {Other~Achievements} {Weitere~Auszeichnungen}}
         \seq_map_inline:Nn \g_cv_achievement_seq
           {\cv_render_achievement:n {##1}}
       }
