@@ -765,7 +765,6 @@
       \keys_set:nn { cv / project } {#1}
       \cv_require_field:Nn \l_cv_project_name_tl {name}
       \cv_require_field:Nn \l_cv_project_date_tl {date}
-      \cv_require_field:Nn \l_cv_project_description_tl {description}
       \cv_require_field:Nn \l_cv_project_items_tl {items}
       \tl_use:N \l_cv_project_items_tl
       \Needspace{6\baselineskip}
@@ -784,8 +783,8 @@
             {\tl_use:N \l_cv_project_date_tl}
             { }
         }
-      \cv_entry_description:n
-        {\tl_use:N \l_cv_project_description_tl}
+      \tl_if_blank:VF \l_cv_project_description_tl
+        { \cv_entry_description:n {\tl_use:N \l_cv_project_description_tl} }
       \seq_if_empty:NF \l_cv_project_metrics_seq
         {
           \cv_entry_items:n
